@@ -4,6 +4,7 @@
 
 * Resolved issue where when entire dataset was missing, the legend colour was grey instead of dark-grey/black (#98). Thank you [@M-Colley](https://github.com/M-Colley) for the fix in PR #178.
 * `vis_dat()` and `vis_guess()` no longer show dates, datetimes, doubles, and other types as missing when using `palette = "cb_safe"` or `palette = "qual"`. The legend now shows only the types in the data (#55).
+* `vis_cor()` now accepts a factor or character `facet` variable, such as `vis_cor(iris, facet = Species)`, instead of stopping with "Data input can only contain numeric values".
 
 # visdat 0.6.1 (2026/08/12) "Don't I Hold You, Wheat"
 

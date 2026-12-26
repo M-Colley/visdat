@@ -44,3 +44,10 @@ test_that("data_vis_cor gets the data properly for groups", {
   expect_s3_class(the_vis_cor_data_month, "data.frame")
   expect_snapshot(the_vis_cor_data_month)
 })
+
+test_that("vis_cor accepts a facet variable that is not numeric", {
+  cells <- vis_cor(iris, facet = Species)$data
+  setosa <- iris[iris$Species == "setosa", 1:4]
+  expect_equal(cells$value[cells$Species == "setosa"], as.vector(cor(setosa)))
+  expect_error(vis_cor(iris, facet = Sepal.Length), "numeric")
+})

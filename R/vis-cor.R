@@ -34,10 +34,15 @@ vis_cor <- function(
   ...
 ) {
   test_if_dataframe(data)
-  test_if_all_numeric(data)
 
   if (!missing(facet)) {
     data <- dplyr::group_by(data, {{ facet }})
+    # the facet variable is not correlated, so it does not need to be numeric
+    test_if_all_numeric(
+      data[setdiff(names(data), dplyr::group_vars(data))]
+    )
+  } else {
+    test_if_all_numeric(data)
   }
 
   cor_data <- data_vis_cor(data, cor_method, na_action)
